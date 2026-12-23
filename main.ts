@@ -1,8 +1,8 @@
 import * as fs from 'node:fs';
 
-const name = fs.readdirSync('/input')[0];
+const name = fs.readdirSync('/input').find((n) => n.endsWith('.in'))!;
 const data = fs.readFileSync('/input/' + name, 'utf8');
-let lines = data.split('\n');
+let lines = data.split('\n').map((s) => (s.endsWith('\r') ? s.slice(0, -1) : s));
 if (lines.length && lines[lines.length - 1] === '') lines.pop();
 if (!lines.length) lines = [''];
 
